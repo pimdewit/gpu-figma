@@ -1,0 +1,33 @@
+{
+  // Shared compiler options. Each package extends this file.
+  // `noEmit: true` is the workspace default — packages publish source TS via the
+  // `exports` map, so tsc is used for typecheck only. Any package that ever
+  // needs build output (declaration files, JS emit for an external consumer)
+  // must override `noEmit` plus `declaration`/`outDir` in its own tsconfig.
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "useDefineForClassFields": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowImportingTsExtensions": false,
+    "declaration": false,
+    "sourceMap": true,
+    "noEmit": true,
+    "incremental": true
+  }
+}

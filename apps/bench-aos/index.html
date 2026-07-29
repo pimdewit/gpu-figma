@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bench · AoS</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        block-size: 100svh;
+        inline-size: 100svw;
+        background: #0e0f13;
+        overflow: hidden;
+      }
+      #stage {
+        display: block;
+        position: fixed;
+        inset: 0;
+        inline-size: 100svw;
+        block-size: 100svh;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

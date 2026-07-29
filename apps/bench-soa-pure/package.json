@@ -1,0 +1,22 @@
+{
+  "name": "@gpu-figma/bench-soa-pure",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Benchmark experiment — SoA with one pass per field (split loops).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpu-figma/bench": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@webgpu/types": "^0.1.70",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

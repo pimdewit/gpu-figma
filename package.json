@@ -1,0 +1,47 @@
+{
+  "name": "ligma",
+  "version": "0.0.0",
+  "author": "Pim de Wit <https://pim.dev>",
+  "description": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "check": "pnpm -r run check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "changeset": "changeset",
+    "changeset:version": "changeset version",
+    "changeset:publish": "changeset tag"
+  },
+  "keywords": [
+    "webgpu",
+    "graphics",
+    "shaders",
+    "dod",
+    "data-oriented-design"
+  ],
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.5.1",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^0.7.0",
+    "@changesets/cli": "^2.31.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "catalog:",
+    "@webgpu/types": "^0.1.70",
+    "eslint": "^10.5.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-boundaries": "^6.0.2",
+    "prettier": "^3.8.4",
+    "prettier-plugin-svelte": "^4.1.1",
+    "prettier-plugin-tailwindcss": "^0.8.0",
+    "typescript": "catalog:",
+    "typescript-eslint": "^8.61.1"
+  }
+}

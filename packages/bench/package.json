@@ -1,0 +1,20 @@
+{
+  "name": "@gpu-figma/bench",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared SoA-vs-AoS benchmark harness: seed, render loop, stats panel, strategy interface.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpu-figma/render-webgpu": "workspace:*"
+  },
+  "devDependencies": {
+    "@webgpu/types": "^0.1.70",
+    "typescript": "catalog:"
+  }
+}

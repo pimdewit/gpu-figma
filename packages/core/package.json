@@ -1,0 +1,20 @@
+{
+  "name": "@gpu-figma/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Engine core — typed-array field factories + the single allowed home for `bitecs` imports.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bitecs": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

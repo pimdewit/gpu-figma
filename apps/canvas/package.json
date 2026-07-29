@@ -1,0 +1,22 @@
+{
+  "name": "@gpu-figma/canvas",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Figma-style scene graph at 1M+ nodes. ECS components map directly to GPU instance buffers; selection/filter are queries.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpu-figma/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@webgpu/types": "^0.1.70",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

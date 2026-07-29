@@ -1,0 +1,22 @@
+{
+  "name": "@gpu-figma/horde",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Exploratory — horde survivor. 100k animated sprite enemies swarming via parallel SoA + spatial-grid AI in SharedArrayBuffers.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpu-figma/render-webgpu": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@webgpu/types": "^0.1.70",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

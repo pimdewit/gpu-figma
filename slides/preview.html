@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Feel is an architecture problem — preview deck</title>
+    <style>
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #0b0c10;
+        --bg2: #111319;
+        --fg: #ecebf2;
+        --dim: #8b8894;
+        --faint: #565461;
+        --accent: #c084fc;
+        --green: #34d399;
+        --amber: #fbbf24;
+        --red: #ff6b6b;
+        --blue: #7dd3fc;
+        --line: rgba(255, 255, 255, 0.08);
+        --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      }
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        font-family: var(--display);
+        color: var(--fg);
+        background: var(--bg);
+      }
+      .slide {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        page-break-after: always;
+        padding: 88px 110px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background:
+          radial-gradient(1200px 600px at 78% -10%, rgba(192, 132, 252, 0.10), transparent 60%),
+          var(--bg);
+      }
+      .slide.center {
+        align-items: flex-start;
+      }
+      .kicker {
+        font-family: var(--mono);
+        font-size: 17px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 30px;
+      }
+      h1 {
+        font-size: 92px;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+      }
+      h2 {
+        font-size: 68px;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+        font-weight: 800;
+      }
+      h3 {
+        font-size: 44px;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+      }
+      .lede {
+        font-size: 30px;
+        line-height: 1.4;
+        color: var(--dim);
+        font-weight: 400;
+        max-width: 880px;
+      }
+      .lede strong {
+        color: var(--fg);
+        font-weight: 600;
+      }
+      .big {
+        font-size: 120px;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        font-weight: 800;
+      }
+      .accent {
+        color: var(--accent);
+      }
+      .green {
+        color: var(--green);
+      }
+      .amber {
+        color: var(--amber);
+      }
+      .red {
+        color: var(--red);
+      }
+      .blue {
+        color: var(--blue);
+      }
+      .dim {
+        color: var(--dim);
+      }
+      .mt-s {
+        margin-top: 18px;
+      }
+      .mt {
+        margin-top: 34px;
+      }
+      .mt-l {
+        margin-top: 52px;
+      }
+      .footer {
+        position: absolute;
+        left: 110px;
+        right: 110px;
+        bottom: 46px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--mono);
+        font-size: 15px;
+        color: var(--faint);
+        letter-spacing: 0.04em;
+      }
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--mono);
+        font-size: 18px;
+        color: var(--blue);
+        border: 1px solid rgba(125, 211, 252, 0.35);
+        background: rgba(125, 211, 252, 0.08);
+        border-radius: 999px;
+        padding: 9px 18px;
+        margin-top: 44px;
+        align-self: flex-start;
+      }
+      .live::before {
+        content: '';
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--blue);
+      }
+      /* two-column code */
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        margin-top: 30px;
+      }
+      .card {
+        background: var(--bg2);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 26px 28px;
+      }
+      .card .tag {
+        font-family: var(--mono);
+        font-size: 16px;
+        letter-spacing: 0.04em;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+      pre {
+        font-family: var(--mono);
+        font-size: 19px;
+        line-height: 1.55;
+        color: #d7d4e0;
+        white-space: pre;
+      }
+      pre .k {
+        color: var(--accent);
+      }
+      pre .c {
+        color: var(--faint);
+      }
+      pre .hl {
+        color: var(--amber);
+        font-weight: 700;
+      }
+      /* scoreboard */
+      table {
+        border-collapse: collapse;
+        margin-top: 38px;
+        font-size: 26px;
+        width: 100%;
+      }
+      th {
+        text-align: left;
+        font-family: var(--mono);
+        font-size: 15px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--dim);
+        font-weight: 500;
+        padding: 0 28px 16px 0;
+      }
+      td {
+        padding: 16px 28px 16px 0;
+        border-top: 1px solid var(--line);
+        font-variant-numeric: tabular-nums;
+        font-family: var(--mono);
+        font-size: 25px;
+      }
+      td.lbl {
+        font-family: var(--display);
+        font-weight: 600;
+      }
+      .note {
+        font-family: var(--mono);
+        font-size: 17px;
+        color: var(--dim);
+        margin-top: 26px;
+      }
+      .bars {
+        display: grid;
+        gap: 16px;
+        margin-top: 40px;
+        max-width: 760px;
+      }
+      .bar {
+        display: grid;
+        grid-template-columns: 150px 1fr 120px;
+        align-items: center;
+        gap: 18px;
+        font-family: var(--mono);
+        font-size: 19px;
+      }
+      .bar .track {
+        height: 26px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .bar .fill {
+        height: 100%;
+        border-radius: 6px;
+      }
+      .divider-num {
+        font-family: var(--mono);
+        font-size: 26px;
+        color: var(--faint);
+        letter-spacing: 0.1em;
+      }
+
+      /* On-screen presentation: stack the 16:9 slides as scroll-snapping cards.
+         (The @page rules above still let it print/export to PDF cleanly.) */
+      @media screen {
+        body {
+          background: #08090c;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 28px;
+          padding: 44px 20px 80px;
+          scroll-snap-type: y proximity;
+        }
+        .slide {
+          flex: 0 0 auto;
+          border: 1px solid var(--line);
+          border-radius: 18px;
+          box-shadow: 0 36px 90px -34px rgba(0, 0, 0, 0.85);
+          scroll-snap-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1 — TITLE -->
+    <section class="slide">
+      <div class="kicker">Design Engineering meet-up · 2026</div>
+      <h1>Feel is an<br /><span class="accent">architecture</span> problem.</h1>
+      <p class="lede mt-l">
+        Fluid, alive, huge — and why most of the web isn't.<br />
+        A tour of the engine room, for the people who design it.
+      </p>
+      <div class="footer"><span>Pim de Wit · pim.dev</span><span>01</span></div>
+    </section>
+
+    <!-- 2 — COLD OPEN -->
+    <section class="slide">
+      <h2>100,000 things.<br /><span class="accent">Alive.</span><br />In a browser tab.</h2>
+      <div class="live">live demo — the horde</div>
+      <div class="footer"><span>Feel is an architecture problem</span><span>02</span></div>
+    </section>
+
+    <!-- 3 — YOU KNOW THIS FEELING -->
+    <section class="slide">
+      <div class="kicker">the feeling</div>
+      <h3>You know when software feels <span class="green">alive</span> —<br />and when it feels <span class="red">cheap</span>.</h3>
+      <p class="lede mt-l">
+        You can't always name it. Your hands know. The stutter when a list gets long,
+        the lag between intent and response, the frame that drops mid-drag.
+      </p>
+      <div class="footer"><span>Feel is an architecture problem</span><span>03</span></div>
+    </section>
+
+    <!-- 4 — THESIS -->
+    <section class="slide">
+      <div class="kicker">the claim</div>
+      <h2>That feeling isn't polish.<br />It's <span class="accent">architecture</span>.</h2>
+      <p class="lede mt-l">
+        It's a consequence of two decisions: <strong>where your data lives</strong>,
+        and <strong>which thread does the work</strong>. Figma feels native because of that —
+        not because they optimised harder than you.
+      </p>
+      <div class="footer"><span>Feel is an architecture problem</span><span>04</span></div>
+    </section>
+
+    <!-- 5 — SCARS -->
+    <section class="slide">
+      <div class="kicker">you've shipped this</div>
+      <h3>The dashboard that chugs at 5k rows.<br />The canvas that freezes at 10k layers.</h3>
+      <p class="lede mt-l">
+        The reflex is <span class="dim">"we'll optimise it later."</span><br />
+        Wrong layer. Feel was decided on day one — in the data model.
+      </p>
+      <div class="footer"><span>Feel is an architecture problem</span><span>05</span></div>
+    </section>
+
+    <!-- 6 — SECTION 1 -->
+    <section class="slide">
+      <div class="divider-num">01</div>
+      <h1 class="mt-s">Watch the<br /><span class="red">feel die.</span></h1>
+      <div class="footer"><span>Feel is an architecture problem</span><span>06</span></div>
+    </section>
+
+    <!-- 7 — BENCH SETUP -->
+    <section class="slide">
+      <h3>Same shapes. Same code. Same GPU.<br /><span class="accent">Now feel them.</span></h3>
+      <p class="lede mt">Two windows, side by side. One glides. One stutters.</p>
+      <div class="live">live demo — bench-aos vs bench-soa</div>
+      <div class="footer"><span>Feel is an architecture problem</span><span>07</span></div>
+    </section>
+
+    <!-- 8 — THE CODE -->
+    <section class="slide">
+      <div class="kicker">the only difference</div>
+      <div class="cols">
+        <div class="card">
+          <div class="tag red">AoS · array of objects</div>
+          <pre><span class="c">// one object per node,</span>
+<span class="c">// scattered in the heap</span>
+<span class="k">for</span> (i = 0; i &lt; N; i++) {
+  n = nodes[i]   <span class="c">// deref</span>
+  out.x = <span class="hl">n.x</span> + n.orbitX*c
+  out.y = <span class="hl">n.y</span> + n.orbitY*c
+}</pre>
+        </div>
+        <div class="card">
+          <div class="tag green">SoA · columns</div>
+          <pre><span class="c">// one array per field,</span>
+<span class="c">// contiguous in memory</span>
+<span class="k">for</span> (i = 0; i &lt; N; i++) {
+  out.x = <span class="hl">x[i]</span> + orbitX[i]*c
+  out.y = <span class="hl">y[i]</span> + orbitY[i]*c
+
+}</pre>
+        </div>
+      </div>
+      <p class="note">The whole talk is the difference between <span class="amber">n.x</span> and <span class="amber">x[i]</span>.</p>
+      <div class="footer"><span>Feel is an architecture problem</span><span>08</span></div>
+    </section>
+
+    <!-- 9 — SCOREBOARD -->
+    <section class="slide">
+      <div class="kicker">262,144 nodes · measured</div>
+      <table>
+        <thead>
+          <tr>
+            <th>representation</th>
+            <th>cpu / frame</th>
+            <th>memory</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lbl red">AoS · scattered objects</td>
+            <td>13.0 ms</td>
+            <td>155 MB</td>
+            <td class="dim">feel dies</td>
+          </tr>
+          <tr>
+            <td class="lbl amber">SoA · plain arrays</td>
+            <td>3.4 ms</td>
+            <td>125 MB</td>
+            <td class="dim">layout fixes cpu</td>
+          </tr>
+          <tr>
+            <td class="lbl green">SoA · typed arrays</td>
+            <td>4.0 ms</td>
+            <td>70 MB</td>
+            <td class="dim">types fix memory</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">~4× the speed from <span class="amber">layout</span>. ~2× the memory from <span class="green">types</span>. Before the GPU is even involved.</p>
+      <div class="footer"><span>Feel is an architecture problem</span><span>09</span></div>
+    </section>
+
+    <!-- 10 — CODA -->
+    <section class="slide">
+      <div class="kicker">the heckle, pre-empted</div>
+      <h3>"You only won because <span class="green">TypedArrays</span>."</h3>
+      <p class="lede mt-l">
+        No. A plain JS array, laid out as columns, is just as fast.<br />
+        It's the <strong>layout</strong> that buys the speed — types just buy the memory.
+      </p>
+      <div class="footer"><span>Feel is an architecture problem</span><span>10</span></div>
+    </section>
+
+    <!-- 11 — SECTION 2 -->
+    <section class="slide">
+      <div class="divider-num">02</div>
+      <h1 class="mt-s">Raise the<br /><span class="accent">ceiling.</span></h1>
+      <div class="footer"><span>Feel is an architecture problem</span><span>11</span></div>
+    </section>
+
+    <!-- 12 — 1M -->
+    <section class="slide">
+      <h2>One million shapes.<br /><span class="accent">Weightless.</span></h2>
+      <p class="lede mt-l">
+        Pan, zoom, select — buttery, at a million. Once your data is columns, the fastest
+        thing to draw it is the GPU. <strong>No native. No Unity. The browser.</strong>
+      </p>
+      <div class="live">live demo — the canvas · WebGPU</div>
+      <div class="footer"><span>Feel is an architecture problem</span><span>12</span></div>
+    </section>
+
+    <!-- 13 — SECTION 3 -->
+    <section class="slide">
+      <div class="divider-num">03</div>
+      <h1 class="mt-s">Feel dies on the<br /><span class="red">wrong thread.</span></h1>
+      <div class="footer"><span>Feel is an architecture problem</span><span>13</span></div>
+    </section>
+
+    <!-- 14 — HORDE -->
+    <section class="slide">
+      <h2>100,000 enemies.<br />Real AI. <span class="green">60fps.</span></h2>
+      <p class="lede mt">Chase. Avoid each other. Animate. Every one, every frame.</p>
+      <div class="live">live demo — the horde</div>
+      <div class="footer"><span>Feel is an architecture problem</span><span>14</span></div>
+    </section>
+
+    <!-- 15 — THE AMDAHL BEAT -->
+    <section class="slide">
+      <div class="kicker">it was janky. i had 8 idle cores. so i added workers.</div>
+      <h2 class="red">Nothing got faster.</h2>
+      <div class="bars">
+        <div class="bar"><span class="amber">grid · serial</span><span class="track"><span class="fill" style="width: 62%; background: var(--amber)"></span></span><span>flat</span></div>
+        <div class="bar"><span class="green">sim · parallel</span><span class="track"><span class="fill" style="width: 22%; background: var(--green)"></span></span><span>scales</span></div>
+        <div class="bar"><span class="dim">draw</span><span class="track"><span class="fill" style="width: 14%; background: var(--blue)"></span></span><span>—</span></div>
+      </div>
+      <div class="footer"><span>Feel is an architecture problem</span><span>15</span></div>
+    </section>
+
+    <!-- 16 — THE REVEAL -->
+    <section class="slide">
+      <div class="kicker">amdahl's law, felt</div>
+      <h3>The work was on the <span class="red">wrong thread.</span></h3>
+      <p class="lede mt-l">
+        Eight workers can't speed up a frame the main thread already owns.
+        Aliveness isn't <span class="dim">more power</span> — it's putting the work
+        <strong>where it belongs</strong>.
+      </p>
+      <div class="footer"><span>Feel is an architecture problem</span><span>16</span></div>
+    </section>
+
+    <!-- 17 — ONE IDEA -->
+    <section class="slide">
+      <div class="kicker">the one idea</div>
+      <h2>Feel is <span class="accent">architecture</span>.</h2>
+      <p class="lede mt-l">
+        Decided on <strong>day one</strong> — in the data model.<br />
+        Not <span class="dim">day ninety</span> — in a perf sprint.
+      </p>
+      <div class="footer"><span>Feel is an architecture problem</span><span>17</span></div>
+    </section>
+
+    <!-- 18 — MONDAY -->
+    <section class="slide">
+      <div class="kicker">take this home</div>
+      <h3>When it feels cheap,<br />don't reach for a micro-optimisation.</h3>
+      <p class="lede mt-l">
+        Look at the <span class="accent">shape of your data</span>,
+        and <span class="accent">who's doing the work</span>.
+      </p>
+      <div class="footer"><span>Feel is an architecture problem</span><span>18</span></div>
+    </section>
+
+    <!-- 19 — CREDITS -->
+    <section class="slide">
+      <h2>Thank you.</h2>
+      <p class="lede mt-l">
+        Built with WebGPU · data-oriented design · SharedArrayBuffer.<br />
+        Demo art by <span class="accent">[artist credit]</span>.
+      </p>
+      <p class="note mt-l">pim.dev · @pimdewit · code &amp; slides: github.com/[…]</p>
+      <div class="footer"><span>Feel is an architecture problem</span><span>19</span></div>
+    </section>
+  </body>
+</html>

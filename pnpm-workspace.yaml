@@ -1,0 +1,43 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'packages/adapters/*'
+
+# Build-script approvals. pnpm 11 replaced `onlyBuiltDependencies` (list-allow)
+# with `allowBuilds` (per-package boolean map). Anything not listed here has
+# its postinstall scripts blocked. All listed packages here are first-party
+# tooling (Cloudflare, Vite, Supabase) — trusted to run native-build steps.
+allowBuilds:
+  '@fails-components/webtransport-transport-http3-quiche': set this to true or false
+  esbuild: true
+  sharp: true
+  # Native binary for eslint-import-resolver-typescript. Allow the build so the
+  # resolver uses its fast Rust path instead of the JS fallback.
+  unrs-resolver: true
+  workerd: true
+
+# Workspace-wide pins. Packages reference these via `"vite": "catalog:"` in
+# their package.json. The catalog centralises the version — bumping happens
+# here, intentionally.
+#
+# Vite stays on 7 until Astro + @sveltejs/vite-plugin-svelte ship stable
+# Vite-8 support (currently flagged experimental on 8.0 in vite-plugin-svelte).
+catalog:
+  vite: ^7.0.0
+  typescript: ^6.0.3
+  '@types/node': ^26.0.0
+  vitest: ^4.1.8
+  bitecs: ^0.4.0
+
+minimumReleaseAgeExclude:
+  - astro@6.4.3
+  - svelte@5.56.2
+
+# Mask packages from `pnpm up --latest` (and its recursive variants) so a
+# drive-by upgrade can't escalate them. Listed packages keep whatever the
+# catalog / manifest says until removed from this list. Required because
+# `pnpm up --latest -r` *does* rewrite catalog entries — catalog alone is
+# centralisation, not protection.
+updateConfig:
+  ignoreDependencies:
+    - vite

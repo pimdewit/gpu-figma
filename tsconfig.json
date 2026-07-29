@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.base.json",
+  "include": [],
+  "exclude": ["node_modules", "vault", "**/dist", "**/.astro", "**/.svelte-kit", "**/.wrangler"]
+}

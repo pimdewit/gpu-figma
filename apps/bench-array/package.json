@@ -1,0 +1,22 @@
+{
+  "name": "@gpu-figma/bench-array",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Benchmark control — SoA built from plain JS Arrays (packed doubles). Proves layout, not TypedArrays.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpu-figma/bench": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@webgpu/types": "^0.1.70",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

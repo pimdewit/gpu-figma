@@ -1,0 +1,32 @@
+# OS
+.DS_Store
+
+# Obsidian vault — hand-authored docs, not auto-formatted.
+vault
+.obsidian
+
+# Dependencies
+node_modules
+
+# Build output
+dist
+/build
+/package
+.svelte-kit
+.wrangler
+
+# Generated types (added by tickets that generate them)
+worker-configuration.d.ts
+
+# Drizzle-generated migration SQL + meta — authored by drizzle-kit, not us.
+packages/db/drizzle
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Lockfiles
+pnpm-lock.yaml
+package-lock.json
+yarn.lock

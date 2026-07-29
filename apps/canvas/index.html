@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>figma-ecs · 1M-node scene graph</title>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <aside id="hud">
+      <div class="row"><span class="k">shapes</span><span class="v" id="hud-total">—</span></div>
+      <div class="row"><span class="k">matched</span><span class="v" id="hud-matched">—</span></div>
+      <div class="row"><span class="k">visible</span><span class="v" id="hud-visible">—</span></div>
+      <div class="row"><span class="k">selected</span><span class="v" id="hud-selected">0</span></div>
+      <div class="row"><span class="k">frame</span><span class="v" id="hud-frame">idle</span></div>
+      <div class="row"><span class="k">zoom</span><span class="v" id="hud-zoom">—</span></div>
+    </aside>
+    <aside id="hint">
+      <span><kbd>drag</kbd> pan</span>
+      <span><kbd>scroll</kbd> zoom</span>
+      <span><kbd>shift</kbd>+<kbd>drag</kbd> select</span>
+      <span><kbd>esc</kbd> clear</span>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

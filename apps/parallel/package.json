@@ -1,0 +1,22 @@
+{
+  "name": "@gpu-figma/parallel",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Exploratory — parallel particle field. SoA columns in SharedArrayBuffer, workers integrate disjoint slices, GPU renders the same memory.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gpu-figma/render-webgpu": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@webgpu/types": "^0.1.70",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
